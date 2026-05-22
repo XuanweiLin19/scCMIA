@@ -1,0 +1,34 @@
+dataset:
+  name: PBMC
+  rna_h5ad: ../../Datasets/10X_PBMC/10X_PBMC_RNA_preprocessed.h5ad
+  atac_h5ad: ../../Datasets/10X_PBMC/10X_PBMC_ATAC_preprocessed.h5ad
+  train_size: 0.9
+  batch_size: 56
+  drop_last_train: true
+  drop_last_val: false
+
+model:
+  scrna_dim: 256
+  scatac_dim: 256
+  scrna_output_dim: 2000
+  scatac_output_dim: 30000
+  scrna_encoder_output_dim: 128
+  scatac_encoder_output_dim: 128
+  cpc_dim: 128
+  projection_dim: 64
+  n_embeddings: 400
+  embedding_dim: 128
+
+training:
+  epochs: 500
+  eval_freq: 1
+  patience: 20
+  optimizer_lr: 0.00001
+  rna_mi_lr: 0.01
+  atac_mi_lr: 0.01
+
+runtime:
+  output_dir: outputs/pbmc
+  checkpoint_dir: checkpoints
+  seed: 0
+  device: auto
